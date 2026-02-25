@@ -1,10 +1,14 @@
 # chakra-datepicker
 
+[![Deploy Storybook to GitHub Pages](https://github.com/ideativedigital/chakra-datepicker/actions/workflows/storybook-pages.yml/badge.svg)](https://github.com/ideativedigital/chakra-datepicker/actions/workflows/storybook-pages.yml)
+
 Date picker components built for Chakra UI with support for single-date selection, date ranges, and a composable calendar API.
 
 ## Links
 
 - Repository: [ideativedigital/chakra-datepicker](https://github.com/ideativedigital/chakra-datepicker)
+- Storybook: [Live docs](https://ideativedigital.github.io/chakra-datepicker/)
+- Storybook docs: [docs/STORYBOOK.md](docs/STORYBOOK.md)
 - Recipes:
   - [Calendar recipe](https://github.com/ideativedigital/chakra-datepicker/blob/main/src/calendar/calendar.recipe.ts)
   - [Calendar day recipe](https://github.com/ideativedigital/chakra-datepicker/blob/main/src/calendar/calendar-day.recipe.ts)
@@ -31,28 +35,6 @@ This package expects these peer dependencies in your app:
 - `react-dom`
 - `@chakra-ui/react`
 - `react-icons`
-
-## Storybook
-
-This project includes Storybook stories for `Calendar`, `DatePicker`, and `DateRangePicker`.
-
-- Start Storybook locally:
-
-```bash
-npm run storybook
-```
-
-- Build Storybook static files:
-
-```bash
-npm run storybook:build
-```
-
-Stories are defined under the `storybook/` directory:
-
-- `storybook/calendar.stories.tsx`
-- `storybook/date-picker.stories.tsx`
-- `storybook/date-range-picker.stories.tsx`
 
 ## Examples
 

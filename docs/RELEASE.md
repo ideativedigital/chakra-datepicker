@@ -1,6 +1,6 @@
 # Release and npm publish
 
-This repository publishes to npm and deploys Storybook from GitHub Actions when a semver tag is pushed.
+This repository publishes to npm and deploys Storybook from GitHub Actions.
 
 Workflow files:
 - `.github/workflows/publish-npm.yml`
@@ -55,15 +55,14 @@ git push
 git push --tags
 ```
 
-4. GitHub Actions trigger on the pushed tag:
+4. GitHub Actions trigger after release push:
    - **npm publish workflow** runs:
      - version/tag validation
      - `pnpm install --frozen-lockfile`
      - `pnpm run typecheck`
      - `pnpm run build`
      - `npm publish --access public --provenance`
-   - **storybook deploy workflow** runs:
-     - version/tag validation
+   - **storybook deploy workflow** runs on push to `main`:
      - `pnpm install --frozen-lockfile`
      - `pnpm storybook:build`
      - GitHub Pages deploy
@@ -76,10 +75,11 @@ Example:
 - tag `v1.2.3`
 - `package.json` version must be `1.2.3`
 
-Because both workflows run from the same release tag commit and validate the same version, Storybook stays aligned with the published npm version.
+Storybook deployment is independent of npm publish and reflects the current `main` branch.
 
 ## Troubleshooting
 
 - **Publish step fails with auth error**: verify `NPM_TOKEN` is set and has publish permissions.
 - **Tag/version mismatch**: create the tag via `npm version ...` instead of manual tagging.
+- **Storybook deploy not running**: verify changes are merged to `main` or trigger workflow manually.
 - **Typecheck/build failure**: fix the errors and cut a new patch version (`npm version patch`) before retrying.
