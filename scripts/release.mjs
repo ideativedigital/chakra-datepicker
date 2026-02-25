@@ -53,7 +53,7 @@ const askYesNo = async (question, defaultYes = true) => {
 }
 
 const main = async () => {
-  console.log('\nchakra-datepicker release helper\n')
+  console.log('\nchakra-datepicker release helper (publish-npm workflow)\n')
   console.log(`Current version: ${readPackageVersion()}`)
 
   const isDirty = runCapture('git', ['status', '--porcelain']) !== ''
@@ -78,6 +78,18 @@ const main = async () => {
     }
   }
 
+  const currentBranch = runCapture('git', ['rev-parse', '--abbrev-ref', 'HEAD'])
+  if (currentBranch !== 'main') {
+    const continueOnBranch = await askYesNo(
+      `You are on branch "${currentBranch}". Continue anyway?`,
+      false
+    )
+    if (!continueOnBranch) {
+      console.log('Release cancelled.')
+      process.exit(0)
+    }
+  }
+
   const runChecks = await askYesNo('Run typecheck and build before versioning?', true)
   if (runChecks) {
     console.log('\nRunning typecheck...')
@@ -86,32 +98,39 @@ const main = async () => {
     run('pnpm', ['run', 'build'])
   }
 
-  const bumpNow = await askYesNo('Create version commit and tag now?', true)
+  const bumpNow = await askYesNo(
+    'Update package version now? (CI will create the release tag after publish)',
+    true
+  )
   if (!bumpNow) {
     console.log('Release cancelled before version bump.')
     process.exit(0)
   }
 
-  console.log(`\nRunning npm version ${versionArg} ...`)
-  run('npm', ['version', versionArg])
+  console.log(`\nRunning npm version ${versionArg} (no local tag)...`)
+  run('npm', ['version', versionArg, '--no-git-tag-version'])
 
   const newVersion = readPackageVersion()
-  console.log(`New version: ${newVersion} (tag v${newVersion})`)
+  console.log(`New version: ${newVersion}`)
 
-  const runDryPublish = await askYesNo('Run npm publish --dry-run as a final check?', true)
+  run('git', ['add', 'package.json'])
+  run('git', ['commit', '-m', `chore(release): v${newVersion}`])
+
+  const runDryPublish = await askYesNo('Run pnpm publish --dry-run as a final check?', true)
   if (runDryPublish) {
-    run('npm', ['publish', '--access', 'public', '--dry-run'])
+    run('pnpm', ['publish', '--access', 'public', '--no-git-checks', '--dry-run'])
   }
 
-  const pushRelease = await askYesNo('Push commit and tags to origin (triggers GitHub Actions)?', true)
+  const pushRelease = await askYesNo(
+    'Push current branch to origin? (triggers publish-npm on main)',
+    true
+  )
   if (pushRelease) {
     run('git', ['push'])
-    run('git', ['push', '--tags'])
-    console.log('\nRelease pushed. npm publish and Storybook deploy workflows should now run.')
+    console.log('\nRelease pushed. publish-npm workflow should now run on GitHub.')
   } else {
-    console.log('\nRemember to push commit and tags manually:')
+    console.log('\nRemember to push the release commit manually:')
     console.log('  git push')
-    console.log('  git push --tags')
   }
 }
 

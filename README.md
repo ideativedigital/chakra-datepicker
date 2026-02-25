@@ -7,15 +7,15 @@ Date picker components built for Chakra UI with support for single-date selectio
 Install the package with your preferred package manager:
 
 ```bash
-npm install chakra-datepicker
+npm install @ideative/chakra-datepicker
 ```
 
 ```bash
-yarn add chakra-datepicker
+yarn add @ideative/chakra-datepicker
 ```
 
 ```bash
-pnpm add chakra-datepicker
+pnpm add @ideative/chakra-datepicker
 ```
 
 This package expects these peer dependencies in your app:
@@ -52,42 +52,42 @@ Stories are defined under the `storybook/` directory:
 ### DatePicker (single date)
 
 ```tsx
-import { DatePicker } from 'chakra-datepicker'
+import { DatePicker } from "@ideative/chakra-datepicker";
 
 export function TravelDateField() {
-  return <DatePicker.Simple defaultValue='2026-02-10' name='travelDate' />
+  return <DatePicker.Simple defaultValue="2026-02-10" name="travelDate" />;
 }
 ```
 
 ### DateRangePicker
 
 ```tsx
-import { DateRangePicker } from 'chakra-datepicker'
+import { DateRangePicker } from "@ideative/chakra-datepicker";
 
 export function TravelRangeField() {
-  return <DateRangePicker.Simple startName='startDate' endName='endDate' />
+  return <DateRangePicker.Simple startName="startDate" endName="endDate" />;
 }
 ```
 
 ### Calendar
 
 ```tsx
-import { Calendar } from 'chakra-datepicker'
+import { Calendar } from "@ideative/chakra-datepicker";
 
 export function InlineCalendar() {
-  return <Calendar.Simple value={new Date('2026-02-10T12:00:00.000Z')} />
+  return <Calendar.Simple value={new Date("2026-02-10T12:00:00.000Z")} />;
 }
 ```
 
 ### Controlled DatePicker
 
 ```tsx
-import { DatePicker } from 'chakra-datepicker'
-import { useState } from 'react'
+import { DatePicker } from "@ideative/chakra-datepicker";
+import { useState } from "react";
 
 export function ControlledDatePicker() {
-  const [value, setValue] = useState('2026-02-10')
+  const [value, setValue] = useState("2026-02-10");
 
-  return <DatePicker.Simple value={value} onValueChange={setValue} />
+  return <DatePicker.Simple value={value} onValueChange={setValue} />;
 }
 ```
