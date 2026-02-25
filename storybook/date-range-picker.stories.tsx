@@ -6,7 +6,15 @@ import { PartialDateRange } from '../src/types'
 
 const meta: Meta<typeof DateRangePicker.Simple> = {
   title: 'ChakraDatepicker/DateRangePicker',
-  component: DateRangePicker.Simple
+  component: DateRangePicker.Simple,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Recipes: [Calendar recipe](https://github.com/ideativedigital/chakra-datepicker/blob/main/src/calendar/calendar.recipe.ts) · [Calendar day recipe](https://github.com/ideativedigital/chakra-datepicker/blob/main/src/calendar/calendar-day.recipe.ts)'
+      }
+    }
+  }
 }
 
 export default meta

@@ -5,7 +5,15 @@ import { DatePicker } from '../src/date-picker'
 
 const meta: Meta<typeof DatePicker.Simple> = {
   title: 'ChakraDatepicker/DatePicker',
-  component: DatePicker.Simple
+  component: DatePicker.Simple,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Recipes: [Calendar recipe](https://github.com/ideativedigital/chakra-datepicker/blob/main/src/calendar/calendar.recipe.ts) · [Calendar day recipe](https://github.com/ideativedigital/chakra-datepicker/blob/main/src/calendar/calendar-day.recipe.ts)'
+      }
+    }
+  }
 }
 
 export default meta

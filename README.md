@@ -2,6 +2,13 @@
 
 Date picker components built for Chakra UI with support for single-date selection, date ranges, and a composable calendar API.
 
+## Links
+
+- Repository: [ideativedigital/chakra-datepicker](https://github.com/ideativedigital/chakra-datepicker)
+- Recipes:
+  - [Calendar recipe](https://github.com/ideativedigital/chakra-datepicker/blob/main/src/calendar/calendar.recipe.ts)
+  - [Calendar day recipe](https://github.com/ideativedigital/chakra-datepicker/blob/main/src/calendar/calendar-day.recipe.ts)
+
 ## Install
 
 Install the package with your preferred package manager:

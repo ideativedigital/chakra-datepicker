@@ -6,7 +6,15 @@ import { CalendarValue } from '../src/calendar/use-calendar'
 
 const meta: Meta<typeof Calendar.Simple> = {
   title: 'ChakraDatepicker/Calendar',
-  component: Calendar.Simple
+  component: Calendar.Simple,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Recipes: [Calendar recipe](https://github.com/ideativedigital/chakra-datepicker/blob/main/src/calendar/calendar.recipe.ts) · [Calendar day recipe](https://github.com/ideativedigital/chakra-datepicker/blob/main/src/calendar/calendar-day.recipe.ts)'
+      }
+    }
+  }
 }
 
 export default meta
